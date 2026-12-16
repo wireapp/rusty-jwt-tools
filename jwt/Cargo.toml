@@ -37,7 +37,7 @@ serde_json = { version = "1.0", default-features = false }
 thiserror = { version = "2.0", default-features = false }
 url = { version = "2.5", features = ["serde"] }
 uuid = { workspace = true, features = ["std", "v4"] }
-zeroize = { version = "1.8", features = ["derive"] }
+zeroize = { version = "1.9", features = ["derive"] }
 getrandom = { version = "0.4", features = ["wasm_js"] }
 
 [dev-dependencies]
