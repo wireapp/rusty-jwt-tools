@@ -23,27 +23,6 @@ pub mod model;
 /// Use this re-export instead of depending on the fork directly, to make sure the types match.
 pub use jsonwebtoken;
 
-/// Prelude
-pub mod prelude {
-    pub use dpop::{Dpop, Htm, Htu};
-    pub use error::{Claim, RustyJwtError, RustyJwtResult};
-    #[cfg(feature = "test-utils")]
-    pub use jwk_thumbprint::JwkThumbprint;
-    #[cfg(feature = "test-utils")]
-    pub use jwt_key::JwtKey;
-    pub use model::{
-        alg::{HashAlgorithm, JwsAlgorithm},
-        client_id::ClientId,
-        handle::{Handle, QualifiedHandle},
-        nonce::{AcmeNonce, BackendNonce},
-        pem::Pem,
-        team::Team,
-    };
-
-    pub use super::RustyJwtTools;
-    use super::*;
-}
-
 /// Provides helpers for creating a validating DPoP (Demonstrating Proof of Possession) JWT
 ///
 /// Specified in [OAuth 2.0 Demonstrating Proof-of-Possession at the Application Layer (DPoP)][1]
