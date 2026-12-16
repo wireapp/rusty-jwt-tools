@@ -1,4 +1,4 @@
-use crate::prelude::{RustyJwtError, RustyJwtResult};
+use crate::error::{RustyJwtError, RustyJwtResult};
 
 /// Represents a Wire team.
 ///

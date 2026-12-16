@@ -2,7 +2,15 @@ use std::time::Duration;
 
 use serde::Serialize;
 
-use crate::{jwk_thumbprint::JwkThumbprint, jwt::JwtClaims, prelude::*};
+use crate::{
+    dpop::Htu,
+    jwk_thumbprint::JwkThumbprint,
+    jwt::JwtClaims,
+    model::{
+        client_id::ClientId,
+        nonce::{AcmeNonce, BackendNonce},
+    },
+};
 
 mod generate;
 

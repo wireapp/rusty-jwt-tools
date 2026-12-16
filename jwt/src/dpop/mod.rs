@@ -1,3 +1,4 @@
+//! DPoP types
 use std::time::Duration;
 
 pub use htm::Htm;
@@ -5,7 +6,15 @@ pub use htu::Htu;
 use serde::{Deserialize, Serialize};
 pub(crate) use verify::{ExpectedDpop, verify_dpop_proof};
 
-use crate::{jwt::JwtClaims, prelude::*};
+use crate::{
+    jwt::JwtClaims,
+    model::{
+        client_id::ClientId,
+        handle::QualifiedHandle,
+        nonce::{AcmeNonce, BackendNonce},
+        team::Team,
+    },
+};
 
 mod generate;
 mod htm;

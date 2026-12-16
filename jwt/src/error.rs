@@ -1,3 +1,5 @@
+//! Error types
+
 /// Wrapper over a [Result] with a [RustyJwtError] error
 pub type RustyJwtResult<T> = Result<T, RustyJwtError>;
 
@@ -130,7 +132,7 @@ pub enum RustyJwtError {
     /// JWT token has an invalid "aud" claim
     #[error("JWT token has an invalid 'aud' claim")]
     InvalidAudience,
-    /// DPoP token 'nonce' claim mismatches with the expected [crate::prelude::BackendNonce]
+    /// DPoP token 'nonce' claim mismatches with the expected [crate::model::BackendNonce]
     #[error("DPoP token 'nonce' claim mismatches with the expected backend_nonce")]
     DpopNonceMismatch,
     /// DPoP token 'handle' claim mismatches with the expected handle
@@ -157,7 +159,7 @@ pub enum RustyJwtError {
     /// Supplied backend keys have an invalid format
     #[error("Supplied backend keys have an invalid format")]
     InvalidBackendKeys(#[source] jsonwebtoken::errors::Error),
-    /// see [crate::prelude::ClientId]
+    /// see [crate::model::ClientId]
     #[error("Supplied client identifier is invalid")]
     InvalidClientId,
     /// Handle claim is in the wrong format

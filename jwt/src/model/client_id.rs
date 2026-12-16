@@ -3,7 +3,10 @@ use percent_encoding::percent_decode_str;
 use url::Url;
 use uuid::Uuid;
 
-use crate::{model::DEFAULT_URL, prelude::*};
+use crate::{
+    error::{RustyJwtError, RustyJwtResult},
+    model::DEFAULT_URL,
+};
 
 /// Unique user handle
 #[derive(Debug, Clone, Eq, PartialEq)]

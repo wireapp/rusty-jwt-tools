@@ -2,7 +2,12 @@ use std::time::Duration;
 
 use jsonwebtoken::Header;
 
-use crate::{dpop::Dpop, prelude::*};
+use crate::{
+    RustyJwtTools,
+    dpop::Dpop,
+    error::RustyJwtResult,
+    model::{alg::JwsAlgorithm, client_id::ClientId, nonce::BackendNonce, pem::Pem},
+};
 
 impl RustyJwtTools {
     /// Generates a DPoP JWT. Generally used on the client side.
@@ -196,6 +201,7 @@ pub mod tests {
     pub mod claims {
 
         use super::*;
+        use crate::model::Handle;
 
         #[apply(all_keys)]
         #[wasm_bindgen_test]

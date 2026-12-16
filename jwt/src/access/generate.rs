@@ -3,11 +3,20 @@ use std::time::Duration;
 use jsonwebtoken::{Header, jwk::Jwk};
 
 use crate::{
+    RustyJwtTools,
     access::Access,
-    dpop::{ExpectedDpop, verify_dpop_proof},
+    dpop::{Dpop, ExpectedDpop, Htm, Htu, verify_dpop_proof},
+    error::{Claim, RustyJwtError, RustyJwtResult},
     jwk_thumbprint::JwkThumbprint,
     jwt::JwtClaims,
-    prelude::*,
+    model::{
+        alg::{HashAlgorithm, JwsAlgorithm},
+        client_id::ClientId,
+        handle::QualifiedHandle,
+        nonce::BackendNonce,
+        pem::Pem,
+        team::Team,
+    },
 };
 
 impl RustyJwtTools {
@@ -149,7 +158,12 @@ pub mod tests {
     use serde_json::{Value, json};
 
     use super::*;
-    use crate::{dpop::Dpop, jwt_key::JwtKey, test_utils::*};
+    use crate::{
+        dpop::Dpop,
+        jwt_key::JwtKey,
+        model::{AcmeNonce, Handle},
+        test_utils::*,
+    };
 
     mod generated_access_token {
         use super::*;

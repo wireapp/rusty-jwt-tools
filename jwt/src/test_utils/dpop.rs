@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::{
     jwt::{Audiences, JwtClaims},
     jwt_key::JwtKey,
+    model::{AcmeNonce, BackendNonce, ClientId, QualifiedHandle},
     test_utils::*,
 };
 

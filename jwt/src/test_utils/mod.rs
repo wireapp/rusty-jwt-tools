@@ -4,8 +4,12 @@ pub use rstest::*;
 pub use rstest_reuse::{self, *};
 pub use utils::*;
 
-pub use crate::jwt_key;
-use crate::{dpop::Dpop, jwt_key::JwtKey, prelude::*};
+pub use crate::{RustyJwtTools, jwt_key, model::JwsAlgorithm};
+use crate::{
+    dpop::{Dpop, Htm, Htu},
+    jwt_key::JwtKey,
+    model::HashAlgorithm,
+};
 pub mod dpop;
 pub mod utils;
 

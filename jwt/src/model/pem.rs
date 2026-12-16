@@ -1,4 +1,4 @@
-use crate::prelude::*;
+use crate::error::{RustyJwtError, RustyJwtResult};
 
 /// UTF-8 String in the PEM (Privacy-Enhanced Mail) format
 ///

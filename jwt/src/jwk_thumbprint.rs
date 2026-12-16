@@ -3,7 +3,7 @@
 use jsonwebtoken::jwk::Jwk;
 use serde::{Deserialize, Serialize};
 
-use crate::prelude::*;
+use crate::{error::RustyJwtResult, model::alg::HashAlgorithm};
 
 /// Represents a [JWK thumbprint][1] represented according to [JWT Proof-of-Possession Key Semantics][2]
 ///

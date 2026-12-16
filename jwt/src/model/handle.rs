@@ -3,8 +3,8 @@ use std::str::FromStr;
 use percent_encoding::percent_decode_str;
 
 use crate::{
-    model::DEFAULT_URL,
-    prelude::{ClientId, RustyJwtError, RustyJwtResult},
+    error::{RustyJwtError, RustyJwtResult},
+    model::{DEFAULT_URL, client_id::ClientId},
 };
 
 /// A unique human-friendly identifier for a user e.g. `beltram_wire`

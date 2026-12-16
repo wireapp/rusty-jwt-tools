@@ -1,7 +1,12 @@
 use jsonwebtoken::{Header, jwk::Jwk};
 use serde::Serialize;
 
-use crate::{jwt::JwtClaims, prelude::*};
+use crate::{
+    RustyJwtTools,
+    error::RustyJwtResult,
+    jwt::JwtClaims,
+    model::{alg::JwsAlgorithm, pem::Pem},
+};
 
 impl RustyJwtTools {
     /// Build a new generic JWT

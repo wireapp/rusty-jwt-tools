@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::prelude::*;
+use crate::error::{RustyJwtError, RustyJwtResult};
 
 /// HTTP methods allowed in a DPoP token. We only declare those in use by Wire
 ///

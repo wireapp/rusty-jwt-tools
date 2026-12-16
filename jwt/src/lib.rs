@@ -11,11 +11,12 @@ pub mod test_utils;
 pub mod jwt_key;
 
 mod access;
-mod dpop;
-mod error;
+
+pub mod dpop;
+pub mod error;
 pub mod jwk_thumbprint;
 pub mod jwt;
-mod model;
+pub mod model;
 
 /// Our fork of `jsonwebtoken`, whose types such as `Header` and `Jwk` are part of this crate's API.
 ///

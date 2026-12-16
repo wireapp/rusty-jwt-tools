@@ -2,7 +2,7 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
-use crate::prelude::*;
+use crate::error::{RustyJwtError, RustyJwtResult};
 
 /// The HTTP request URI without query and fragment parts
 ///

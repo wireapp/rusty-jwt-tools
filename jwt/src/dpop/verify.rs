@@ -4,7 +4,12 @@ use jsonwebtoken::{
     jwk::{AlgorithmParameters, EllipticCurve, EllipticCurveKeyParameters, Jwk, OctetKeyPairParameters},
 };
 
-use crate::{jwt::JwtClaims, prelude::*};
+use crate::{
+    dpop::{Dpop, Htm, Htu},
+    error::{Claim, RustyJwtError, RustyJwtResult},
+    jwt::JwtClaims,
+    model::{alg::JwsAlgorithm, client_id::ClientId, handle::QualifiedHandle, nonce::BackendNonce, team::Team},
+};
 
 /// What a DPoP proof must look like to pass [verify_dpop_proof]
 #[derive(Debug, Clone)]

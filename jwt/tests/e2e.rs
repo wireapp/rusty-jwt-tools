@@ -3,7 +3,13 @@ use std::time::Duration;
 use base64::Engine;
 use jsonwebtoken::decode_header;
 use rand::distr::{Alphanumeric, SampleString as _};
-use rusty_jwt_tools::{jwk_thumbprint::JwkThumbprint, jwt_key::JwtKey, prelude::*};
+use rusty_jwt_tools::{
+    RustyJwtTools,
+    dpop::{Dpop, Htm, Htu},
+    jwk_thumbprint::JwkThumbprint,
+    jwt_key::JwtKey,
+    model::{AcmeNonce, BackendNonce, ClientId, Handle, HashAlgorithm, JwsAlgorithm},
+};
 
 #[test]
 fn e2e_jwt() {
