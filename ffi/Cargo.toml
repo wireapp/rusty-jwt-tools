@@ -14,8 +14,6 @@ crate-type = ["cdylib", "staticlib"]
 [lints]
 workspace = true
 
-[dependencies]
-
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 rusty-jwt-tools = { version = "0.15.0", path = "../jwt" }
 uuid = { workspace = true, features = ["std", "v4"] }
